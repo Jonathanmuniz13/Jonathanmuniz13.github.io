@@ -1,6 +1,6 @@
 ---
-title: "ICU Mortality: Interpretable Inference Meets Predictive Power"
-description: "Two models on 91,713 ICU admissions: an interpretable logistic regression for clinical inference, and a cross-validated LightGBM (AUC 0.90) for prediction, with an honest accounting of why the two AUCs differ."
+title: "ICU Mortality: Explaining Risk vs. Predicting It"
+description: "Two models on 91,713 ICU admissions: a logistic regression to show which factors are tied to mortality, and a LightGBM model to predict it (cross-validated AUC 0.90)."
 image: featured.png
 date: 2026-05-04
 categories: [Biostatistics, Machine Learning, Clinical Risk Modeling, R]
@@ -10,7 +10,7 @@ categories: [Biostatistics, Machine Learning, Clinical Risk Modeling, R]
 
 Which patient characteristics and **first-day** ICU measurements are most associated with in-hospital mortality, and how much predictive performance do you trade away by insisting on a model clinicians can actually read?
 
-I answered both halves with a deliberate two-track design: an interpretable logistic regression for inference, and a gradient-boosted LightGBM for predictive performance, compared honestly on the same cohort.
+I answered both halves with a deliberate two-track design: an interpretable logistic regression for inference, and a gradient-boosted LightGBM for predictive performance, compared on the same cohort.
 
 ## Data
 
@@ -18,7 +18,7 @@ The WiDS Datathon 2020 (GOSSIS) cohort: 91,713 ICU admissions across 186 variabl
 
 The two tracks used the data differently, on purpose.
 
-- **Logistic track.** A parsimonious 10 predictors, complete-case (71,926 rows), every coefficient interpretable. Lactate (about 75% missing) was dropped rather than imputed on weak ground, and I ran a complete-case selection-bias check. Retained versus dropped patients had near-identical mortality (8.5% versus 9.0%), which is what makes complete-case analysis defensible here rather than convenient.
+- **Logistic track.** A parsimonious 10 predictors, complete-case (71,926 rows), every coefficient interpretable. Lactate (about 75% missing) was dropped rather than imputed on weak ground, and I ran a complete-case selection-bias check. Retained versus dropped patients had near-identical mortality (8.5% versus 9.0%), so dropping incomplete rows didn't change the sample much.
 - **LightGBM track.** 72 features including APACHE components and comorbidity flags, with no row-dropping, since gradient boosting routes missing values through its splits natively.
 
 ## Method
@@ -86,30 +86,30 @@ ggsave("featured.png", p, width = 8, height = 4.6, dpi = 110, bg = "white")
 
 ## Key results
 
-**Inference (logistic regression).** Elective surgery was the strongest protective factor. Hemodynamic and respiratory instability (lower minimum mean BP, lower minimum SpO₂) and organ-stress markers (higher WBC, BUN, respiratory rate) raised risk, and age climbed monotonically across every decile. Creatinine was non-significant, and rather than wave it off, the VIF and correlation analysis show why: shared renal variance with BUN, not clinical irrelevance.
+**Inference (logistic regression).** Elective surgery was the strongest protective factor. Hemodynamic and respiratory instability (lower minimum mean BP, lower minimum SpO₂) and organ-stress markers (higher WBC, BUN, respiratory rate) raised risk, and age climbed monotonically across every decile. Creatinine was non-significant, and the VIF and correlation checks suggest why: shared renal variance with BUN, not clinical irrelevance.
 
-**Prediction versus inference, reported honestly.** This is the part worth dwelling on.
+**Prediction versus inference.**
 
 ::: {.callout-note}
-## Two AUCs, reported honestly
+## Comparing the two AUCs
 
 | Model | AUC | What kind of number this is |
 |---|---|---|
 | Logistic regression | 0.784 | Apparent (in-sample), optimistic |
 | LightGBM | **0.896** | 5-fold cross-validated, realistic |
 
-LightGBM's cross-validated 0.896 (± 0.0035 across folds) genuinely beats the logistic model. But the logistic 0.784 is in-sample and therefore inflated, so the real performance gap is smaller than a naive 0.896-versus-0.784 reading suggests. Comparing a cross-validated number against an apparent one would be the kind of mistake that overstates a model, and flagging it is the point.
+LightGBM's cross-validated 0.896 (± 0.0035 across folds) genuinely beats the logistic model. But the logistic 0.784 is in-sample and therefore inflated, so the real performance gap is smaller than a naive 0.896-versus-0.784 reading suggests. Comparing a cross-validated AUC with an in-sample one isn't a like-for-like comparison.
 :::
 
-One caveat I would raise before a reviewer does: LightGBM's top features are APACHE's own pre-computed mortality probabilities (`apache_4a_hospital_death_prob`). So part of that 0.896 reflects the model successfully recovering an established clinical risk score already embedded in the data. That is legitimate, but worth naming rather than presenting the number bare.
+One caveat: LightGBM's top features are APACHE's own pre-computed mortality probabilities (`apache_4a_hospital_death_prob`). So part of that 0.896 reflects the model successfully recovering an established clinical risk score already embedded in the data. That is legitimate, but worth naming rather than presenting the number bare.
 
 ## Why it matters
 
-This is the exact tension in applied clinical modeling. The interpretable model is what gets trusted, audited, and deployed at the bedside; the boosted model shows the ceiling of what is predictable. Doing both, and reporting the performance gap without inflating it, is the workflow real clinical-analytics and biostatistics teams use, and the methodological honesty is the transferable skill, more than either model alone.
+Clinicians tend to trust and use the simpler model, while the boosted model shows how much more is predictable. Reporting both, with the gap measured fairly, is how I'd approach this on a real team.
 
 ## Limitations
 
-Stated plainly: the analysis is observational, so no causal claims. The logistic diagnostics (ROC, calibration, density separation) are apparent (in-sample); only the LightGBM AUC is cross-validated. Complete-case modeling drops about 22% of rows for the logistic track, which the bias check addresses but does not eliminate. And the 10-predictor logistic model trades discrimination for interpretability by design.
+The analysis is observational, so no causal claims. The logistic diagnostics (ROC, calibration, density separation) are apparent (in-sample); only the LightGBM AUC is cross-validated. Complete-case modeling drops about 22% of rows for the logistic track, which the bias check addresses but does not eliminate. And the 10-predictor logistic model trades discrimination for interpretability by design.
 
 ## Links
 

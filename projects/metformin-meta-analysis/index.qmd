@@ -1,6 +1,6 @@
 ---
 title: "Trans-Ethnic Meta-Analysis of Metformin Glycemic Response"
-description: "A metformin pharmacogenomic marker validated in European cohorts fails to replicate across ancestries, with direct implications for companion-diagnostic design and clinical-trial diversity."
+description: "A genetic marker for metformin response that holds up in European cohorts reverses direction in a multi-ancestry cohort. Meta-analysis of 3 GWAS (22,766 people) in R."
 image: forest_plot.png
 date: 2026-03-16
 categories: [Biostatistics, Meta-Analysis, Pharmacogenomics, R]
@@ -12,7 +12,7 @@ resources:
 
 ## The question
 
-Metformin is the first-line drug for type 2 diabetes, yet glycemic response varies widely between patients. Several of the genetic markers used to explain that variation were discovered almost entirely in European-ancestry cohorts, which raises a question precision medicine cannot ignore: do those markers replicate in other populations, or are they European-specific?
+Metformin is the first-line drug for type 2 diabetes, yet glycemic response varies widely between patients. Several of the genetic markers used to explain that variation were discovered almost entirely in European-ancestry cohorts, which raises an obvious question: do those markers replicate in other populations, or are they European-specific?
 
 I ran a candidate-SNP meta-analysis to find out, focusing on the two best-known markers for metformin response: `rs8192675` (*SLC2A2*) and `rs11212617` (near *ATM*).
 
@@ -63,13 +63,13 @@ Neither SNP crossed genome-wide significance in the multi-ancestry cohort, even 
 
 ## Was the non-replication real, or just underpowered?
 
-This is the question that decides whether the finding means anything, so I answered it directly with a post-hoc power calculation. Given SUGAR-MGH's precision, its power to detect the European-sized *SLC2A2* effect at genome-wide significance was only about **3%**. Reaching 80% power would have required roughly **26,000 participants, about three times the sample available.**
+To check, I ran a post-hoc power calculation. Given SUGAR-MGH's precision, its power to detect the European-sized *SLC2A2* effect at genome-wide significance was only about **3%**. Reaching 80% power would have required roughly **26,000 participants, about three times the sample available.**
 
-That result cuts honestly in both directions, which is the point of running it. The non-replication is not clean proof of a true ancestry difference, because the replication cohort was underpowered for a strict genome-wide test. But the effect-direction reversal and the extreme heterogeneity are not artifacts of power, and at a nominal threshold the study was well powered (94%). The most defensible reading is that a single universal effect size is not supported, and that adequately powered multi-ancestry cohorts are needed to say more.
+The result points both ways. The non-replication is not clean proof of a true ancestry difference, because the replication cohort was underpowered for a strict genome-wide test. But the effect-direction reversal and the extreme heterogeneity are not artifacts of power, and at a nominal threshold the study was well powered (94%). The most defensible reading is that a single universal effect size is not supported, and that adequately powered multi-ancestry cohorts are needed to say more.
 
 ## Why it matters
 
-This small analysis mirrors a real problem in global drug development.
+The same issue comes up in drug development.
 
 1. **Companion diagnostics.** A test built on *SLC2A2* genotype alone would perform well in European patients and could mislead for patients of other ancestries.
 2. **Trial diversity.** It is a concrete illustration of why regulators have pushed for ancestry diversity in clinical trials. A marker validated in one population may not predict response in another.
@@ -77,7 +77,7 @@ This small analysis mirrors a real problem in global drug development.
 
 ## Limitations
 
-I would rather state these than have a reviewer find them. Only two studies were available for the primary pooled estimate (k = 2), which limits the precision of the *τ²* estimate. The association-only files restricted me to a candidate-SNP rather than a genome-wide approach. The *ATM* comparison is descriptive only, because of the binary-versus-continuous outcome mismatch. And as the power analysis makes explicit, the replication cohort was underpowered for a strict genome-wide test.
+Only two studies were available for the primary pooled estimate (k = 2), which limits the precision of the *τ²* estimate. The association-only files restricted me to a candidate-SNP rather than a genome-wide approach. The *ATM* comparison is descriptive only, because of the binary-versus-continuous outcome mismatch. And as the power analysis makes explicit, the replication cohort was underpowered for a strict genome-wide test.
 
 ## Links
 

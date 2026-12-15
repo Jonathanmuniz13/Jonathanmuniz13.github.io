@@ -15,24 +15,26 @@ about:
       href: https://www.kaggle.com/themuniz
 ---
 
-I didn't start my career in data. I started in the laboratory.
+I started out in the lab. I did lab work as an undergrad at FIU from 2017 to 2019, then joined Kaycha Labs as a lab tech in September 2020. Over five years there I moved up to analyst and then lab lead coordinator, and along the way I became the person building the SQL and Power BI reports.
 
-For six years I worked in pharmaceutical and research labs, building a foundation in biology, analytical chemistry, and quality systems before starting a Master's in Biostatistics. Working directly with scientific data taught me something that still shapes how I work: every dataset has a story behind it. How the data were collected, where the variability comes from, what can quietly bias a result — that context matters as much as the model you choose.
+I moved into statistics because I've always wanted to know what's actually true. The easier information is to find, the faster misinformation spreads, and statistics gives us a way to say how confident we should be in what we think we know. The lab taught me that early: a result only counts if it holds up when someone checks it. I also care deeply about conservation and public health, and biostatistics lets me serve both. I get to find out what's true, then put it to work where it protects people and the places they live.
 
-Since moving into biostatistics, I've focused on turning that instinct into method. I work primarily in R and Python for analysis and visualization, and I build interactive applications with Shiny and PyShiny so results are legible to technical and non-technical audiences alike. My interests run to clinical research, survival analysis, experimental design, and healthcare analytics.
+Today I'm a Scientist I at Transpire Bio in Weston, where we develop generic inhaled drugs. I run HPLC and particle size testing, and I write the investigation reports when a result comes back out of spec. On my own initiative I also built an R and Power BI pipeline for our in-vitro bioequivalence data, including FDA's population bioequivalence statistics.
 
-I'm completing my degree while building a portfolio of projects that combine statistics, SQL, visualization, and domain knowledge. The goal is straightforward: help clinical and pharmaceutical teams make decisions that hold up  and that ultimately improve patient outcomes.
+At UF I've focused on the methods clinical studies rely on: regression, mixed models, survival analysis and programming in SAS and R. I like work that can be checked. In my metformin meta-analysis, I worked out the pooled estimates by hand and matched them to the R package output to four decimals.
 
-Outside work and school, I'm usually trying a new recipe, baking, or learning something with nothing to do with statistics. Cooking has more in common with research than it looks: it rewards understanding the process, minding the details, and knowing when it's safe to experiment.
+I graduate in May 2027, and I'm looking for a full-time role in clinical biostatistics, statistical programming or pharma data science.
+
+Outside of work and school I cook and bake, usually something I haven't made before, and I read a lot, nutrition especially. I also play video games and like automating things with Raspberry Pi projects. I'm bilingual in English and Spanish.
 
 ## Skills & Tools
 
-**Statistical analysis** — regression, ANOVA, mixed models, survival analysis, experimental design
+**Statistics:** linear, logistic and Poisson regression, ANOVA and ANCOVA, mixed models and GEE, survival analysis, meta-analysis, cross-validated prediction models
 
-**Programming** — R, SQL, Python, Git/GitHub
+**Programming:** R, SAS, SQL, Python, Git
 
-**Visualization** — Power BI, Tableau, Shiny, PyShiny
+**Visualization:** ggplot2, Shiny, Power BI, Tableau
 
-**Domain expertise** — biostatistics, clinical research, pharmaceutical analytics, public health, laboratory operations
+**Regulated data:** GMP and FDA environments, ALCOA+ data integrity, HIPAA, method validation, Empower, LIMS
 
 [Download my resume](resume.pdf){.btn .btn-outline-primary role="button"}

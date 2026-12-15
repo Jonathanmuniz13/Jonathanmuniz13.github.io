@@ -13,4 +13,4 @@ listing:
 page-layout: full
 ---
 
-A selection of my work in biostatistics and data science — each project links to live code, an interactive app, or a reproducible report.
+Each project has its own page with the question, what I did and what I found, plus a link to the code on GitHub.
