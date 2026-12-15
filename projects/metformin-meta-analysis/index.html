@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="dcterms.date" content="2026-03-16">
-<meta name="description" content="A metformin pharmacogenomic marker validated in European cohorts fails to replicate across ancestries, with direct implications for companion-diagnostic design and clinical-trial diversity.">
+<meta name="description" content="A genetic marker for metformin response that holds up in European cohorts reverses direction in a multi-ancestry cohort. Meta-analysis of 3 GWAS (22,766 people) in R.">
 
 <title>Trans-Ethnic Meta-Analysis of Metformin Glycemic Response – Jonathan Muniz</title>
 <style>
@@ -150,7 +150,7 @@ ul.task-list li input[type="checkbox"] {
 
 <div>
   <div class="description">
-    A metformin pharmacogenomic marker validated in European cohorts fails to replicate across ancestries, with direct implications for companion-diagnostic design and clinical-trial diversity.
+    A genetic marker for metformin response that holds up in European cohorts reverses direction in a multi-ancestry cohort. Meta-analysis of 3 GWAS (22,766 people) in R.
   </div>
 </div>
 
@@ -174,7 +174,7 @@ ul.task-list li input[type="checkbox"] {
 
 
 <h2 id="the-question" class="anchored">The question</h2>
-<p>Metformin is the first-line drug for type 2 diabetes, yet glycemic response varies widely between patients. Several of the genetic markers used to explain that variation were discovered almost entirely in European-ancestry cohorts, which raises a question precision medicine cannot ignore: do those markers replicate in other populations, or are they European-specific?</p>
+<p>Metformin is the first-line drug for type 2 diabetes, yet glycemic response varies widely between patients. Several of the genetic markers used to explain that variation were discovered almost entirely in European-ancestry cohorts, which raises an obvious question: do those markers replicate in other populations, or are they European-specific?</p>
 <p>I ran a candidate-SNP meta-analysis to find out, focusing on the two best-known markers for metformin response: <code>rs8192675</code> (<em>SLC2A2</em>) and <code>rs11212617</code> (near <em>ATM</em>).</p>
 <h2 id="data" class="anchored">Data</h2>
 <p>Three published GWAS, pulled from the EBI GWAS Catalog, totaling 22,766 participants.</p>
@@ -267,17 +267,17 @@ ul.task-list li input[type="checkbox"] {
 </figure>
 </div>
 <h2 id="was-the-non-replication-real-or-just-underpowered" class="anchored">Was the non-replication real, or just underpowered?</h2>
-<p>This is the question that decides whether the finding means anything, so I answered it directly with a post-hoc power calculation. Given SUGAR-MGH’s precision, its power to detect the European-sized <em>SLC2A2</em> effect at genome-wide significance was only about <strong>3%</strong>. Reaching 80% power would have required roughly <strong>26,000 participants, about three times the sample available.</strong></p>
-<p>That result cuts honestly in both directions, which is the point of running it. The non-replication is not clean proof of a true ancestry difference, because the replication cohort was underpowered for a strict genome-wide test. But the effect-direction reversal and the extreme heterogeneity are not artifacts of power, and at a nominal threshold the study was well powered (94%). The most defensible reading is that a single universal effect size is not supported, and that adequately powered multi-ancestry cohorts are needed to say more.</p>
+<p>To check, I ran a post-hoc power calculation. Given SUGAR-MGH’s precision, its power to detect the European-sized <em>SLC2A2</em> effect at genome-wide significance was only about <strong>3%</strong>. Reaching 80% power would have required roughly <strong>26,000 participants, about three times the sample available.</strong></p>
+<p>The result points both ways. The non-replication is not clean proof of a true ancestry difference, because the replication cohort was underpowered for a strict genome-wide test. But the effect-direction reversal and the extreme heterogeneity are not artifacts of power, and at a nominal threshold the study was well powered (94%). The most defensible reading is that a single universal effect size is not supported, and that adequately powered multi-ancestry cohorts are needed to say more.</p>
 <h2 id="why-it-matters" class="anchored">Why it matters</h2>
-<p>This small analysis mirrors a real problem in global drug development.</p>
+<p>The same issue comes up in drug development.</p>
 <ol type="1">
 <li><strong>Companion diagnostics.</strong> A test built on <em>SLC2A2</em> genotype alone would perform well in European patients and could mislead for patients of other ancestries.</li>
 <li><strong>Trial diversity.</strong> It is a concrete illustration of why regulators have pushed for ancestry diversity in clinical trials. A marker validated in one population may not predict response in another.</li>
 <li><strong>Stratified prescribing.</strong> The heterogeneity argues for an ancestry-aware rather than universal model of metformin pharmacogenetics.</li>
 </ol>
 <h2 id="limitations" class="anchored">Limitations</h2>
-<p>I would rather state these than have a reviewer find them. Only two studies were available for the primary pooled estimate (k = 2), which limits the precision of the <em>τ²</em> estimate. The association-only files restricted me to a candidate-SNP rather than a genome-wide approach. The <em>ATM</em> comparison is descriptive only, because of the binary-versus-continuous outcome mismatch. And as the power analysis makes explicit, the replication cohort was underpowered for a strict genome-wide test.</p>
+<p>Only two studies were available for the primary pooled estimate (k = 2), which limits the precision of the <em>τ²</em> estimate. The association-only files restricted me to a candidate-SNP rather than a genome-wide approach. The <em>ATM</em> comparison is descriptive only, because of the binary-versus-continuous outcome mismatch. And as the power analysis makes explicit, the replication cohort was underpowered for a strict genome-wide test.</p>
 <h2 id="links" class="anchored">Links</h2>
 <ul>
 <li>📄 <a href="metformin_meta_analysis_final.pdf">Read the full report</a> covers methods, the hand-derived calculations, the pharmacogene scan, and the full discussion</li>

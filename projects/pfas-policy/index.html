@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="dcterms.date" content="2026-03-01">
-<meta name="description" content="The data analysis and all data visualization for a narrative review of PFAS regulatory policy in U.S. drinking water and food, turning a fragmented, 85-instrument policy landscape into five figures that make the story legible. Manuscript in preparation.">
+<meta name="description" content="I did the analysis and all of the figures for a 7-author review of U.S. PFAS rules in drinking water and food. The figures show where the rules are, how quickly new ones have appeared and how far state limits stray from the federal one. Manuscript in preparation.">
 
 <title>PFAS Policy Across the U.S.: Analysis and Visualization for a Narrative Review – Jonathan Muniz</title>
 <style>
@@ -150,7 +150,7 @@ ul.task-list li input[type="checkbox"] {
 
 <div>
   <div class="description">
-    The data analysis and all data visualization for a narrative review of PFAS regulatory policy in U.S. drinking water and food, turning a fragmented, 85-instrument policy landscape into five figures that make the story legible. Manuscript in preparation.
+    I did the analysis and all of the figures for a 7-author review of U.S. PFAS rules in drinking water and food. The figures show where the rules are, how quickly new ones have appeared and how far state limits stray from the federal one. Manuscript in preparation.
   </div>
 </div>
 
@@ -184,14 +184,14 @@ ul.task-list li input[type="checkbox"] {
 </div>
 </div>
 <h2 id="the-question" class="anchored">The question</h2>
-<p>Per- and polyfluoroalkyl substances (PFAS) are persistent “forever chemicals” linked to serious health outcomes, and U.S. regulation of them is famously inconsistent: different limits in different states, gaps for private wells and food, and a federal framework that only recently caught up. Our team set out to map that landscape systematically. How fragmented is PFAS policy across U.S. drinking water and food, and how has it evolved over time?</p>
-<p>I owned the part that turns that question into evidence: assembling and analyzing the policy data in R, and designing every figure used to communicate it.</p>
+<p>Per- and polyfluoroalkyl substances (PFAS) are persistent “forever chemicals” linked to serious health outcomes, and U.S. regulation of them is inconsistent: different limits in different states, gaps for private wells and food, and a federal framework that only recently caught up. Our team set out to map that landscape systematically. How fragmented is PFAS policy across U.S. drinking water and food, and how has it evolved over time?</p>
+<p>My part was assembling and analyzing the policy data in R, and designing every figure used to communicate it.</p>
 <h2 id="data" class="anchored">Data</h2>
-<p>A structured narrative review catalogued roughly 85 policy instruments (federal and state, drinking water and food) drawn from journal databases (PubMed, Scopus, Embase, Google Scholar) and grey literature (federal, state, and local department documents), screened in Covidence. My job was to take that catalogue, messy, multi-jurisdictional, and inconsistently coded, and make it analyzable: classifying instruments by exposure pathway, enforcement status, and jurisdictional level, then building the figures below in R (ggplot2, sf).</p>
+<p>A structured narrative review catalogued 172 policy instruments (federal, state and local; drinking water and food), 92 of them for drinking water, drawn from journal databases (PubMed, Scopus, Embase, Google Scholar) and grey literature (federal, state, and local department documents), screened in Covidence. My job was to take that catalogue, messy, multi-jurisdictional, and inconsistently coded, and make it analyzable: classifying instruments by exposure pathway, enforcement status, and jurisdictional level, then building the figures below in R (ggplot2, sf).</p>
 <h2 id="the-visualizations" class="anchored">The visualizations</h2>
-<p>Five figures, each answering a different slice of the question. The recurring challenge was the same one that makes PFAS policy hard to communicate at all: thresholds that span orders of magnitude, which I handled with log scales so a 4-ppt federal limit and a 70-ppt state standard can sit on the same axis honestly.</p>
-<h3 id="how-federal-standards-collapsed-over-time" class="anchored">How federal standards collapsed over time</h3>
-<p>A log-scale step chart tracking federal PFOA/PFOS advisories from the 2009 provisional health advisories down to the 2024 enforceable limits, roughly a 100,000-fold tightening (PFOA: 400 to 0.004 ppt interim), shown as discrete regulatory steps rather than a misleading smooth line.</p>
+<p>Five figures, each answering a different slice of the question. The recurring challenge was the same one that makes PFAS policy hard to communicate at all: thresholds that span orders of magnitude, which I handled with log scales so a 4-ppt federal limit and a 70-ppt state standard can sit on the same axis.</p>
+<h3 id="how-federal-limits-dropped-over-time" class="anchored">How federal limits dropped over time</h3>
+<p>A log-scale step chart of federal PFOA and PFOS limits from 2009 to 2024. For PFOA, EPA’s advisory level fell from 400 ppt in 2009 to 0.004 ppt in its 2022 interim advisory, a 100,000-fold drop, and in 2024 EPA set the first enforceable limit at 4 ppt. Each change shows as its own step, since the limits moved in jumps.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="pfas-federal-timeline.png" class="img-fluid figure-img" alt="Log-scale step chart of federal PFOA and PFOS thresholds dropping from 400 ppt to 4 ppt between 2009 and 2024"></p>
@@ -199,7 +199,7 @@ ul.task-list li input[type="checkbox"] {
 </figure>
 </div>
 <h3 id="how-states-diverge-from-the-federal-standard" class="anchored">How states diverge from the federal standard</h3>
-<p>A Cleveland dot plot ranking states against the 2024 federal MCL (4.0 ppt). It separates the states that adopted the federal standard from those setting independent ones, and makes the spread impossible to miss: from states matching 4.0 ppt up to Wisconsin at roughly 18 times the federal level.</p>
+<p>A Cleveland dot plot ranking states against the 2024 federal MCL (4.0 ppt). It separates the states that adopted the federal standard from those setting independent ones, and shows the spread: from states matching 4.0 ppt up to Wisconsin at roughly 18 times the federal level.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="pfas-state-comparison.png" class="img-fluid figure-img" alt="Cleveland dot plot comparing state PFAS maximum contaminant levels against the 4.0 ppt federal standard on a log scale"></p>
@@ -207,7 +207,7 @@ ul.task-list li input[type="checkbox"] {
 </figure>
 </div>
 <h3 id="where-in-the-country-policy-exists-at-all" class="anchored">Where in the country policy exists at all</h3>
-<p>A U.S. choropleth (built with <code>sf</code>) classifying every state by the <em>type</em> of PFAS instrument it has: water-plus-food, water-only, food-packaging-only, regulatory framework, attempted-but-not-passed, or no identified activity. It turns the review’s central finding into a single glance. Coverage is patchy, and 14 states have no identified policy at all.</p>
+<p>A U.S. choropleth (built with <code>sf</code>) classifying every state by the <em>type</em> of PFAS instrument it has: water-plus-food, water-only, food-packaging-only, regulatory framework, attempted-but-not-passed, or no identified activity. It turns the review’s central finding into a single glance. Coverage is patchy, and 10 states have no identified policy at all.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="pfas-choropleth.png" class="img-fluid figure-img" alt="Color-coded U.S. map showing each state's PFAS policy instrument type, with many states having no identified activity"></p>
@@ -215,7 +215,7 @@ ul.task-list li input[type="checkbox"] {
 </figure>
 </div>
 <h3 id="when-the-policy-activity-happened" class="anchored">When the policy activity happened</h3>
-<p>A stacked temporal bar chart of policy instruments by year proposed (2002 to 2026), split by exposure pathway (drinking water versus food packaging versus both). It quantifies the acceleration cleanly: 84% of all instruments emerged in 2020 or later, with the pre-2020 era a thin, flat baseline by comparison.</p>
+<p>A stacked temporal bar chart of policy instruments by year proposed (2006 to 2026), split by exposure pathway (drinking water versus food packaging versus both). Most of the activity is recent: 80% of all instruments (137 of 172) appeared in 2020 or later, with the pre-2020 era a thin, flat baseline by comparison.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="pfas-temporal.png" class="img-fluid figure-img" alt="Stacked bar chart showing PFAS policy instruments per year sharply increasing after 2020"></p>
@@ -231,7 +231,7 @@ ul.task-list li input[type="checkbox"] {
 </figure>
 </div>
 <h2 id="why-it-matters" class="anchored">Why it matters</h2>
-<p>The whole point of this review is that PFAS policy is <em>fragmented</em>, and fragmentation is exactly the kind of thing that is nearly impossible to grasp from a spreadsheet but obvious in a well-built figure. The analytical and design choices, log scales for thresholds spanning orders of magnitude, a colorblind-safe palette, a choropleth that encodes policy <em>type</em> rather than just presence, are what let a non-specialist audience (and eventually reviewers and policymakers) see the structural inequity in the data. This is the part of research I am strongest at: making complex, messy quantitative findings legible and honest.</p>
+<p>The whole point of this review is that PFAS policy is <em>fragmented</em>, and fragmentation is exactly the kind of thing that is nearly impossible to grasp from a spreadsheet but obvious in a well-built figure. The analytical and design choices, log scales for thresholds spanning orders of magnitude, a colorblind-safe palette, a choropleth that encodes policy <em>type</em> rather than just presence, are what let a non-specialist audience (and eventually reviewers and policymakers) see the structural inequity in the data. Turning messy data into figures people can read is where I’m strongest.</p>
 <h2 id="status-and-role" class="anchored">Status and role</h2>
 <p><strong>Manuscript in preparation.</strong> Literature search conducted February 2026, presented as conference posters April 2026 at the University of Florida College of Public Health and Health Professions (Colectivo Lab). My contribution was the R-based data analysis and all five data visualizations across both posters. The project is collaborative, with a seven-person author team.</p>
 <h2 id="links" class="anchored">Links</h2>

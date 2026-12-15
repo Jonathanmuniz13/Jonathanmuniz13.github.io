@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="dcterms.date" content="2025-07-30">
-<meta name="description" content="A Spark/Databricks pipeline over ~442K Yelp reviews that turns raw review text into location, hours, and service recommendations for a coffee startup, ending in a stakeholder deck of prioritized actions.">
+<meta name="description" content="Spark and Databricks analysis of about 442K Yelp coffee shop reviews, turned into where a new shop should open, what hours to keep and what earns five stars.">
 
 <title>CoffeeKing: Yelp Coffee-Shop Analytics at Scale – Jonathan Muniz</title>
 <style>
@@ -150,7 +150,7 @@ ul.task-list li input[type="checkbox"] {
 
 <div>
   <div class="description">
-    A Spark/Databricks pipeline over ~442K Yelp reviews that turns raw review text into location, hours, and service recommendations for a coffee startup, ending in a stakeholder deck of prioritized actions.
+    Spark and Databricks analysis of about 442K Yelp coffee shop reviews, turned into where a new shop should open, what hours to keep and what earns five stars.
   </div>
 </div>
 
@@ -174,8 +174,8 @@ ul.task-list li input[type="checkbox"] {
 
 
 <h2 id="the-brief" class="anchored">The brief</h2>
-<p>CoffeeKing, a venture-backed coffee startup, needed data-driven guidance on three launch decisions: where to open, when to open, and what makes a visit five-star. The raw material was Yelp’s Open Dataset, multi-gigabyte JSON files of businesses, reviews, and users, and the task was to turn that firehose into a short list of actions leadership could actually run with.</p>
-<p>This is the project where I work at industry scale with a modern stack. The coffee domain is just the substrate; the transferable story is the engineering and the translation from messy data to prioritized recommendations.</p>
+<p>CoffeeKing, a venture-backed coffee startup, needed data-driven guidance on three launch decisions: where to open, when to open, and what makes a visit five-star. The raw material was Yelp’s Open Dataset, multi-gigabyte JSON files of businesses, reviews, and users, and the task was to turn it into a short list of actions.</p>
+<p>The data was big enough that I split the work between Google Colab and Databricks.</p>
 <h2 id="data-and-pipeline" class="anchored">Data and pipeline</h2>
 <p>A deliberate two-stage pipeline kept the heavy lifting off the cluster.</p>
 <ol type="1">
@@ -209,7 +209,7 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 </tbody>
 </table>
-<p>The unglamorous engineering was the real work: parsing the inconsistent business-hours JSON, deriving ZIP-level rollups, building reusable temp views, and handling genuine data-quality landmines, including roughly 1,300 shops whose hours were placeholder (“Closed all week”) or missing, which I flagged rather than silently averaging over.</p>
+<p>Most of the time went into cleaning: parsing the inconsistent business-hours JSON, deriving ZIP-level rollups, building reusable temp views, and handling data problems, including roughly 1,300 shops whose hours were placeholder (“Closed all week”) or missing, which I flagged rather than silently averaging over.</p>
 <h2 id="three-questions-answered-with-sql-and-nlp" class="anchored">Three questions, answered with SQL and NLP</h2>
 <p>Three launch decisions drove the analysis, each answered by one figure below: <strong>when</strong> should CoffeeKing open, <strong>where</strong> should it open, and <strong>what</strong> turns a visit five-star?</p>
 <p><strong>Q1. When are the best-rated shops actually open?</strong> Exploding and standardizing per-day hours for shops rated 4.5★ and above showed top performers cluster in 7 AM to 5 PM windows, peaking on weekend mornings, the profitable demand window CoffeeKing should staff for.</p>
@@ -257,7 +257,7 @@ ul.task-list li input[type="checkbox"] {
 </div>
 <p>A correlation study added a useful null result: ZIP-level shop density barely relates to average rating (r ≈ 0.19), so saturation alone does not predict quality; execution does.</p>
 <h2 id="from-analysis-to-recommendations" class="anchored">From analysis to recommendations</h2>
-<p>The project ended where stakeholder work should, with prioritized actions, not just charts.</p>
+<p>The project ended with four recommendations:</p>
 <ol type="1">
 <li><strong>Fix the data first.</strong> Audit and correct the placeholder or missing operating hours before making consumer-facing decisions on them.</li>
 <li><strong>Staff to the demand curve.</strong> Align hours and promotions to the 7 AM to 5 PM peak, with weekend-morning emphasis.</li>
@@ -265,9 +265,9 @@ ul.task-list li input[type="checkbox"] {
 <li><strong>Compete on service speed.</strong> The sentiment analysis says slow or incorrect service is the dominant driver of one-star reviews, so it is the highest-leverage operational fix.</li>
 </ol>
 <h2 id="why-it-matters" class="anchored">Why it matters</h2>
-<p>This is end-to-end analytics at scale: raw multi-GB JSON, a Spark pipeline, SQL and NLP analysis, and a deck of ranked recommendations a non-technical leadership team can act on. The translation step, turning 442K rows into four decisions, is the part most analyses skip and most hiring managers actually want to see.</p>
+<p>This is end-to-end analytics at scale: raw multi-GB JSON, a Spark pipeline, SQL and NLP analysis, and a deck of ranked recommendations a non-technical leadership team can act on.</p>
 <h2 id="limitations" class="anchored">Limitations</h2>
-<p>Stated honestly: Yelp data is self-selected and geographically skewed toward large metros, so it is a proxy for demand rather than a census. Sentiment was measured with frequency and TF-IDF methods rather than a trained model. And the operating-hours findings are constrained by the data-quality gaps noted above.</p>
+<p>Yelp data is self-selected and geographically skewed toward large metros, so it is a proxy for demand rather than a census. Sentiment was measured with frequency and TF-IDF methods rather than a trained model. And the operating-hours findings are constrained by the data-quality gaps noted above.</p>
 <h2 id="links" class="anchored">Links</h2>
 <ul>
 <li>📊 <a href="https://docs.google.com/presentation/d/e/2PACX-1vQ2gc_SUFx9DOQhVTEV_O6wOZNtwTZ88puy1h4RHcJ74mXOzl79MKs3s2L8RtxPMfgO8bbm1004bpx1/pub?start=false&amp;loop=false&amp;delayms=3000">View the stakeholder deck</a> is the prioritized recommendations, presented for leadership</li>
