@@ -12,9 +12,9 @@ format:
 
 ::: {.g-col-lg-7 .g-col-12 .hero-lead}
 
-[Statistics you can trust — from someone who's generated the data.]{.hero-title}
+[I spent years generating lab data. Now I analyze it.]{.hero-title}
 
-I'm Jonathan Muniz, completing a Master's in Biostatistics after six years in pharmaceutical and research labs. I work in R, SQL, and Python pairing statistical rigor with the hands-on scientific experience to know where a dataset really comes from.
+I'm Jonathan Muniz, a scientist with over six years of lab experience. Right now I'm a Scientist I at Transpire Bio, testing inhaled generic drugs in an FDA-regulated lab, and I'm finishing my M.S. in Biostatistics at the University of Florida (May 2027). I do most of my analysis in R and SAS, and I use Python and SQL when a project calls for it.
 
 [View Projects](projects.qmd){.btn .btn-primary .btn-lg role="button"}
 [About Me](about.qmd){.btn .btn-outline-secondary .btn-lg role="button"}
@@ -30,35 +30,35 @@ I'm Jonathan Muniz, completing a Master's in Biostatistics after six years in ph
 </div>
 ```
 
-*Selected work — meta-analysis, environmental policy mapping, and clinical prediction.*
+*A few figures from my projects: a metformin meta-analysis, a U.S. PFAS policy map and an ICU mortality model.*
 
 ::: 
 
 :::
 
-## What I bring
+## What I do
 
 ::: {.grid .bring-strip}
 
 ::: {.g-col-md-4 .g-col-12}
-**Trained as a biostatistician** — study design, statistical modeling, and enough judgment to know what a dataset can and can't answer.
+**Statistics and SAS programming.** Regression, mixed models, survival analysis and meta-analysis. My current SAS project is a survival analysis of a 929-patient colon cancer trial, written as numbered, commented programs.
 :::
 
 ::: {.g-col-md-4 .g-col-12}
-**R and Python, in production** — tidyverse and ggplot2 pipelines in R, plus a [live PyShiny dashboard](https://jonathanmuuf.shinyapps.io/health_atlas/) you can click through right now.
+**R first, Python when it fits.** Most of my projects are in R (tidyverse, ggplot2, survival). My global health dashboard is built in Shiny for Python, and you can [try it here](https://jonathanmuuf.shinyapps.io/health_atlas/).
 :::
 
 ::: {.g-col-md-4 .g-col-12}
-**Six years at the bench** — with roots in biology and pharmacy, I know how biomedical data actually gets made: the protocols, the instruments, the messy parts nobody logs.
+**Lab experience.** I've worked in regulated labs since 2020, running HPLC, writing up out-of-spec investigations and building templates that cut down on transcription errors. So I tend to check how the data was made before I model it.
 :::
 
 :::
 
-## Where my work lives
+## More of my work
 
-- 🔗 [GitHub](https://github.com/Jonathanmuniz13) — code and reproducible analyses
-- 🔗 [Kaggle](https://www.kaggle.com/themuniz) — notebooks and competitions
+- [GitHub](https://github.com/Jonathanmuniz13): code and reproducible analyses
+- [Kaggle](https://www.kaggle.com/themuniz): notebooks and competitions
 
-*Open to data science and biostatistics roles — [get in touch](contact.qmd).*
+*I'm looking for full-time roles in biostatistics, statistical programming and pharma data science. If you're hiring, [I'd like to hear from you](contact.qmd).*
 
 :::

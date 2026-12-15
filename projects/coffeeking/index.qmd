@@ -1,6 +1,6 @@
 ---
 title: "CoffeeKing: Yelp Coffee-Shop Analytics at Scale"
-description: "A Spark/Databricks pipeline over ~442K Yelp reviews that turns raw review text into location, hours, and service recommendations for a coffee startup, ending in a stakeholder deck of prioritized actions."
+description: "Spark and Databricks analysis of about 442K Yelp coffee shop reviews, turned into where a new shop should open, what hours to keep and what earns five stars."
 image: national-map.png
 date: 2025-07-30
 categories: [Data Engineering, Spark SQL, Python, NLP]
@@ -14,9 +14,9 @@ resources:
 
 ## The brief
 
-CoffeeKing, a venture-backed coffee startup, needed data-driven guidance on three launch decisions: where to open, when to open, and what makes a visit five-star. The raw material was Yelp's Open Dataset, multi-gigabyte JSON files of businesses, reviews, and users, and the task was to turn that firehose into a short list of actions leadership could actually run with.
+CoffeeKing, a venture-backed coffee startup, needed data-driven guidance on three launch decisions: where to open, when to open, and what makes a visit five-star. The raw material was Yelp's Open Dataset, multi-gigabyte JSON files of businesses, reviews, and users, and the task was to turn it into a short list of actions.
 
-This is the project where I work at industry scale with a modern stack. The coffee domain is just the substrate; the transferable story is the engineering and the translation from messy data to prioritized recommendations.
+The data was big enough that I split the work between Google Colab and Databricks.
 
 ## Data and pipeline
 
@@ -33,7 +33,7 @@ The working tables:
 | `coffee_shops` | ~6.7K | Supply and quality landscape |
 | `coffee_users` | ~259K | Reviewer engagement |
 
-The unglamorous engineering was the real work: parsing the inconsistent business-hours JSON, deriving ZIP-level rollups, building reusable temp views, and handling genuine data-quality landmines, including roughly 1,300 shops whose hours were placeholder ("Closed all week") or missing, which I flagged rather than silently averaging over.
+Most of the time went into cleaning: parsing the inconsistent business-hours JSON, deriving ZIP-level rollups, building reusable temp views, and handling data problems, including roughly 1,300 shops whose hours were placeholder ("Closed all week") or missing, which I flagged rather than silently averaging over.
 
 ## Three questions, answered with SQL and NLP
 
@@ -79,7 +79,7 @@ A correlation study added a useful null result: ZIP-level shop density barely re
 
 ## From analysis to recommendations
 
-The project ended where stakeholder work should, with prioritized actions, not just charts.
+The project ended with four recommendations:
 
 1. **Fix the data first.** Audit and correct the placeholder or missing operating hours before making consumer-facing decisions on them.
 2. **Staff to the demand curve.** Align hours and promotions to the 7 AM to 5 PM peak, with weekend-morning emphasis.
@@ -88,11 +88,11 @@ The project ended where stakeholder work should, with prioritized actions, not j
 
 ## Why it matters
 
-This is end-to-end analytics at scale: raw multi-GB JSON, a Spark pipeline, SQL and NLP analysis, and a deck of ranked recommendations a non-technical leadership team can act on. The translation step, turning 442K rows into four decisions, is the part most analyses skip and most hiring managers actually want to see.
+This is end-to-end analytics at scale: raw multi-GB JSON, a Spark pipeline, SQL and NLP analysis, and a deck of ranked recommendations a non-technical leadership team can act on.
 
 ## Limitations
 
-Stated honestly: Yelp data is self-selected and geographically skewed toward large metros, so it is a proxy for demand rather than a census. Sentiment was measured with frequency and TF-IDF methods rather than a trained model. And the operating-hours findings are constrained by the data-quality gaps noted above.
+Yelp data is self-selected and geographically skewed toward large metros, so it is a proxy for demand rather than a census. Sentiment was measured with frequency and TF-IDF methods rather than a trained model. And the operating-hours findings are constrained by the data-quality gaps noted above.
 
 ## Links
 

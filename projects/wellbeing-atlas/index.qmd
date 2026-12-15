@@ -1,6 +1,6 @@
 ---
 title: "Global Health Indicators Dashboard"
-description: "An interactive Python (Shiny) dashboard for exploring global health and well-being across 219 countries, 2010 to 2020, integrating five indicators from four international sources into one explorable tool."
+description: "A Shiny for Python dashboard of health and well-being in more than 200 countries from 2010 to 2020, built from World Bank, WHO, IHME and World Happiness Report data."
 image: dashboard-screenshot.png
 date: 2026-01-15
 categories: [Data Visualization, Python, Shiny, Interactive Dashboards]
@@ -22,9 +22,9 @@ I built this dashboard to make a decade of global health data explorable in one 
 
 ## The data
 
-The underlying dataset is a unified country-year panel, 2,398 observations spanning 219 countries from 2010 to 2020, assembled from four public sources: the World Happiness Report (happiness), the World Bank (population and adult mortality), the WHO (life expectancy), and IHME (depression prevalence). The bulk of the work was reconciliation. The same country appears under different names and codes across sources, so I standardized names and ISO-3 codes before merging.
+The underlying dataset is a unified country-year panel, 2,398 observations spanning more than 200 countries from 2010 to 2020, assembled from four public sources: the World Happiness Report (happiness), the World Bank (population and adult mortality), the WHO (life expectancy), and IHME (depression prevalence). The bulk of the work was reconciliation. The same country appears under different names and codes across sources, so I standardized names and ISO-3 codes before merging.
 
-Data validation surfaced the most interesting catch of the project. The mortality column carried values around 50 to 680, which looked far too high for a simple annual death rate. Benchmarking specific countries against published figures (Japan ≈ 50, the United States ≈ 109, Lesotho ≈ 600) confirmed the series was actually the World Bank adult mortality rate, the probability that a 15-year-old dies before age 60, per 1,000, not deaths per year. I relabeled it accurately throughout the app. The lesson stuck: a value that "looks wrong" is often a definition problem, not a data problem.
+The most useful catch came during validation. The mortality column carried values around 50 to 680, which looked far too high for a simple annual death rate. Benchmarking specific countries against published figures (Japan ≈ 50, the United States ≈ 109, Lesotho ≈ 600) confirmed the series was actually the World Bank adult mortality rate, the probability that a 15-year-old dies before age 60, per 1,000, not deaths per year. I relabeled it accurately throughout the app. Since then, when a number looks wrong, I check its definition first.
 
 ## What you can do
 
@@ -40,10 +40,10 @@ The dashboard is organized into five tabs, each owning its own view.
 
 The app uses Python Shiny's reactive model, with a single source of truth for the selected country that the dropdown and views all read from. Charts are built with Plotly and are theme-aware, so they re-render correctly when you toggle dark and light mode. Accessibility shaped several choices: a colorblind-safe (Okabe-Ito) palette for the comparison lines, high-contrast tooltips, and indicator definitions surfaced both on first load and in the sidebar so the numbers are never a mystery.
 
-A key reliability decision was removing live geocoding. An earlier version called an external geocoding service at startup and on every interaction, which made the app slow and prone to failure when the service rate-limited it. I replaced it with a static country-coordinate lookup, eliminating the network dependency entirely. The app now starts instantly and cannot hang.
+A key reliability decision was removing live geocoding. An earlier version called an external geocoding service at startup and on every interaction, which made the app slow and prone to failure when the service rate-limited it. I replaced it with a static country-coordinate lookup, eliminating the network dependency entirely. The app no longer depends on an outside service when it starts.
 
 ::: {.callout-note appearance="simple"}
-This is the piece of my portfolio that demonstrates I can **ship**, not just analyze: an end-to-end Python application taken from four messy source files all the way to a deployed, publicly accessible tool, including the un-glamorous reliability work that keeps it standing up.
+This is my one fully deployed app: four data sources merged, cleaned and turned into a public tool, plus the fixes that keep it running.
 :::
 
 ## Tech stack
@@ -52,7 +52,7 @@ Python · Shiny for Python · Plotly · pandas · NumPy · ipyleaflet · shinywi
 
 ## Explore it live
 
-The most honest way to evaluate an interactive tool is to use it.
+Try it yourself:
 
 [🚀 Launch the dashboard](https://jonathanmuuf.shinyapps.io/health_atlas/){.btn .btn-primary .btn-lg role="button" target="_blank"}
 
