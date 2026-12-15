@@ -68,7 +68,7 @@ coef_tbl <- tibble::tribble(
 #| fig-cap: "Adjusted odds ratios per interquartile-range increase. Points left of the dashed line are protective; points right are associated with higher mortality. Scaling by IQR makes clinical effect sizes directly comparable across predictors on different units."
 p <- ggplot(coef_tbl, aes(x = or, y = reorder(label, or), color = effect)) +
   geom_vline(xintercept = 1, linetype = "dashed", color = "grey55") +
-  geom_errorbarh(aes(xmin = lo, xmax = hi), height = 0.25, linewidth = 0.6) +
+  geom_errorbar(aes(xmin = lo, xmax = hi), width = 0.25, linewidth = 0.6, orientation = "y") +
   geom_point(size = 3) +
   scale_x_log10(breaks = c(0.3, 0.5, 0.75, 1, 1.25, 1.5)) +
   scale_color_manual(values = c("Protective" = "#1F7A63",
@@ -116,12 +116,3 @@ Stated plainly: the analysis is observational, so no causal claims. The logistic
 - 📄 [Read the full report](Wids-ICU-Kaggle.pdf) covers the complete code, all exploratory figures, both models, CV results, and the Kaggle submission pipeline
 - 💻 [Code on GitHub](https://github.com/Jonathanmuniz13/icu-mortality)
 - 🗄️ Data: [WiDS Datathon 2020 (GOSSIS)](https://www.kaggle.com/c/widsdatathon2020)
-
-```{r}
-adds <- c("/.quarto/", "/.Rproj.user/", "/_site/", "/_freeze/")
-gi <- if (file.exists(".gitignore")) readLines(".gitignore") else character(0)
-missing <- adds[!adds %in% gi]
-if (length(missing)) cat("\n", paste(missing, collapse = "\n"), "\n", file = ".gitignore", append = TRUE)
-writeLines(readLines(".gitignore"))   # print to confirm
-```
-
